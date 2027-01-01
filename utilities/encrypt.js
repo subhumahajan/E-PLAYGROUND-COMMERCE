@@ -24,12 +24,20 @@ export function generateAndSaveCredentials()
     const encryptedEmail = encrypt(randomEmail);
     const encryptedPassword = encrypt(randomPassword);
 
-    // Update .env with the new encrypted values
-    let envContent = fs.readFileSync(".env", "utf-8");
-    envContent = envContent.replace(/^USEREMAIL=.*/m, `USEREMAIL=${encryptedEmail}`);
-    envContent = envContent.replace(/^USERPASSWORD=.*/m, `USERPASSWORD=${encryptedPassword}`);
-    fs.writeFileSync(".env", envContent, "utf-8");
+    // Update .env only if it exists (local machine)
+    if (fs.existsSync(".env")) {
+        let envContent = fs.readFileSync(".env", "utf-8");
+        envContent = envContent.replace(/^USEREMAIL=.*/m, `USEREMAIL=${encryptedEmail}`);
+        envContent = envContent.replace(/^USERPASSWORD=.*/m, `USERPASSWORD=${encryptedPassword}`);
+        fs.writeFileSync(".env", envContent, "utf-8");
+        console.log("Generated & encrypted credentials saved to .env");
+    } else {
+        console.log("No .env file found — using in-memory environment variables (CI/CD mode)");
+    }
 
-    console.log("Generated & encrypted credentials saved to .env");
+    // Always set in memory for the current run
+    process.env.USEREMAIL = encryptedEmail;
+    process.env.USERPASSWORD = encryptedPassword;
+
     return { email: randomEmail, password: randomPassword };
 }
