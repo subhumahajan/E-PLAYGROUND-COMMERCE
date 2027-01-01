@@ -34,7 +34,8 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'playwright-report/**, test.log', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'playwright-report/**, ecommerce.log', allowEmptyArchive: true
+            allure includeProperties: false, jdk: '', results: [[path: 'allure-results']]
         }
     }
 }
