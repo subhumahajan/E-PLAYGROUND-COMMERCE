@@ -1,4 +1,4 @@
-import{test} from "../fixtures/base.js";
+import {test} from "../fixtures/base.js";
 import {RegisterPage} from "../pages/registerPage.js";
 import { generateAndSaveCredentials } from "../utilities/encrypt.js";
 import {logger} from "../utilities/logger.js";
