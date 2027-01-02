@@ -22,7 +22,7 @@ export class RegisterPage {
     async navigateToAccountPage() {
         await this.profileIcon.click();
         await expect.soft(this.page).toHaveURL(registerData.applicationDetails.accountUrl);
-        logger.info(`Navigated to: ${registerData.applicationDetails.accountUrl}`);
+        logger.info(`Navigated to: ${registerData.applicationDetails.accountUrl}...!`);
     }
 
     async navigateToRegisterPage() 
@@ -33,38 +33,38 @@ export class RegisterPage {
         await registerLink.click();
 
         await expect.soft(this.page).toHaveURL(registerData.applicationDetails.registerUrl);
-        logger.info(`Navigated to: ${registerData.applicationDetails.registerUrl}`);
+        logger.info(`Navigated to: ${registerData.applicationDetails.registerUrl}...!`);
        
         await this.personalDetails.scrollIntoViewIfNeeded();
     }
 
-    async RegisterForm(firstName,lastName,email,password)
+    async registerForm(firstName,lastName,email,password)
     {
         await this.firstName.fill(firstName);
-        logger.info(`Filled First Name: ${firstName}`);
+        logger.info(`Filled First Name: ${firstName}...!`);
 
         await this.lastName.fill(lastName);
-        logger.info(`Filled Last Name: ${lastName}`);
+        logger.info(`Filled Last Name: ${lastName}...!`);
 
         await this.email.fill(email);
-        logger.info(`Filled Email: ${email}`);
+        logger.info(`Filled Email: ${email}...!`);
 
         await this.password.fill(password);
-        logger.info("Filled Password: ********");
+        logger.info("Filled Password: ********...!");
 
         await this.subscribe.check();
-        logger.info("Checked Subscribe checkbox");
+        logger.info("Checked Subscribe checkbox...!");
 
         await this.agreeCondition.check();
-        logger.info("Checked Agree to Terms & Conditions checkbox");
+        logger.info("Checked Agree to Terms & Conditions checkbox...!");
 
         await this.continueBtn.click();
-        logger.info("Clicked Continue button");
+        logger.info("Clicked Continue button...!");
 
         await this.page.waitForURL((url) => url.href.includes(registerData.applicationDetails.accountSuccessUrl));
         await expect.soft(this.page.url()).toContain(registerData.applicationDetails.accountSuccessUrl);
-        logger.info(`Navigated to: ${this.page.url()}`);
+        logger.info(`Navigated to: ${this.page.url()}...!`);
         await expect.soft(this.page).toHaveTitle("Your Account Has Been Created!");
-        logger.pass("Verified page title: Your Account Has Been Created!");
+        logger.pass("Verified page title: Your Account Has Been Created!...!");
     }
 }

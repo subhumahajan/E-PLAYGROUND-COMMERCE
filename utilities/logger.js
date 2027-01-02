@@ -15,4 +15,11 @@ export const logger =
   pass: (msg) => log("PASS", msg),
   warn: (msg) => log("WARN", msg),
   error: (msg) => log("ERROR", msg),
+  separator: () => 
+  {
+    const line = "********** ========== ********** ========== **********";
+    console.log(line);
+    fs.appendFileSync("ecommerce.log", line + "\n");
+    
+  },
 };

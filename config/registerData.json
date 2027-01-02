@@ -4,7 +4,9 @@
     "baseUrl": "https://ecommerce-playground.lambdatest.io",
     "accountUrl":"https://ecommerce-playground.lambdatest.io/?route=account/login&language=en-gb",
     "registerUrl":"https://ecommerce-playground.lambdatest.io/?route=account/register&language=en-gb",
-    "accountSuccessUrl":"https://ecommerce-playground.lambdatest.io/?route=account/success&language=en-gb" 
+    "accountSuccessUrl":"https://ecommerce-playground.lambdatest.io/?route=account/success&language=en-gb", 
+    "accountLoginUrl":"https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+    "myAccountUrl":"https://ecommerce-playground.lambdatest.io/?route=account/account&language=en-gb"
   },  
     "personalDetails": 
   {
