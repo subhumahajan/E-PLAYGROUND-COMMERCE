@@ -1,5 +1,4 @@
-import{test,expect} from "@playwright/test";
-import {urlLaunch} from "../utilities/helper.js";
+import{test} from "../fixtures/base.js";
 import {RegisterPage} from "../pages/registerPage.js";
 import { generateAndSaveCredentials } from "../utilities/encrypt.js";
 import {logger} from "../utilities/logger.js";
@@ -12,20 +11,18 @@ test("Perform smoke testing of the E-Commerce module to verify its core function
     // Generate random email & password, encrypt & save to .env
     const {email, password} = generateAndSaveCredentials();    
    
-    await urlLaunch(page);
-
+    // urlLaunch(page) already ran via fixtures/base.js!
     const registerPage = new RegisterPage(page);
     
     // Navigation Actions
     await registerPage.navigateToAccountPage();
-    await logger.info("Successfully Done Navigation For Account Page...!")
+    logger.info("Successfully Done Navigation For Account Page...!")
     await registerPage.navigateToRegisterPage();
-    await logger.info("Successfully Done Navigation For Register Page...!")
+    logger.info("Successfully Done Navigation For Register Page...!")
 
     // Fill Register Form
     await registerPage.RegisterForm(registerData.personalDetails.firstName,registerData.personalDetails.lastName,email,password);
-    await logger.info("Registration Successfully Done...!")
+    logger.info("Registration Successfully Done...!")
     await page.waitForTimeout(5000);
-
 
 });
